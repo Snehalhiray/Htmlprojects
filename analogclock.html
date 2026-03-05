@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    body{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  background:#f2f2f2;
+}
+
+  .clock{
+  width:300px;
+  height:300px;
+  border: 8px solid black;
+  background:url('./images/clock1.jpg'); 
+  background-size:cover;
+  border-radius:50%;
+  position:relative;
+}
+.hand{
+  position:absolute;
+  width:50%;
+  height:4px;
+  background:black;
+  top:50%;
+  left:50%;
+  transform-origin:0%;
+  transform:rotate(90deg);
+}
+.hour{
+  height:6px;
+  width:35%;
+ 
+}
+
+.minute{
+  height:4px;
+  width:45%;
+  
+}
+
+.second{
+  height:2px;
+  background:red;
+}
+.center-dot{
+  width:12px;
+  height:12px;
+  background:black;
+  border-radius:50%;
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+}
+</style>
+</head>
+<body>
+    <div class="clock">
+  <div class="hand hour" id="hour"></div>
+  <div class="hand minute" id="minute"></div>
+  <div class="hand second" id="second"></div>
+  <div class="center-dot"></div>
+</div>
+<script>
+  function updateClock(){
+  const now = new Date();
+
+  const seconds = now.getSeconds();
+  const minutes = now.getMinutes();
+  const hours = now.getHours();
+
+  const secondDeg = seconds * 6;
+  const minuteDeg = minutes * 6 + seconds * 0.1;
+  const hourDeg = (hours % 12) * 30 + minutes * 0.5;
+
+  document.getElementById("second").style.transform =
+    `rotate(${secondDeg}deg)`;
+
+  document.getElementById("minute").style.transform =
+    `rotate(${minuteDeg}deg)`;
+
+  document.getElementById("hour").style.transform =
+    `rotate(${hourDeg}deg)`;
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        class car
+        {
+            //object initialize
+            constructor(name,color)
+            {
+               this.name=name
+               this.color=color
+            }
+            info()
+            {
+             document.write("name is:"+this.name+"<br>"+"color is:"+this.color)
+            }
+        }
+        let c=new car("Tata","black")
+        let c1=new car("Toyota","silver")
+        c.info()
+        c1.info()
+    </script>
+</body>
+</html>

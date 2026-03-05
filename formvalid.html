@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form name="myform" onsubmit="return valid1()">
+        <input type="text" name="name" placeholder="enter name"><br><br>
+        <input type="text" name="pass" placeholder="enter password"><br><br>
+        <input type="submit" value="submit">
+    </form>
+    <script>
+        function valid1()
+        {
+        let n=document.myform.name.value
+        let p=document.myform.pass.value;
+         if(n.length<2)
+            {
+              alert("name should be more than2 charector")
+              return false
+            }
+         else if(p.length<5)
+            {
+              alert("password should be more than5 charactor")
+              return false
+            }
+         else if(!p.match(/[A-Z]/))
+         {
+            alert("there should be one uppercase")
+            return false
+         }
+          else if(!p.match(/[@#$%&*]/))
+         {
+            alert("include special charactor")
+            return false
+         }
+         else if(!p.match(/[0-9]/))
+         {
+            alert("include one digit")
+            return false
+         }
+        }
+    </script>
+</body>
+</html>

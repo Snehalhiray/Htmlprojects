@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     <!--internal js--> 
+   <script>
+    let con=prompt("enter w for withdraw and d for deposite")
+    let balance=6000
+
+    switch(con)
+    {
+        case 'w':
+        {
+            let amount=prompt("enter withdraw amount")
+            balance-=amount
+            document.write("balance is:"+balance)
+            break
+        }
+        case 'd':
+        {
+            let amount=prompt("enter deposite amount")
+            balance+=amount
+            document.write("balance is:"+balance)
+            break
+        }
+    }
+   </script>
+   </body>
+   </html>
