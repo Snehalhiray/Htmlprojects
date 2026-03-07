@@ -4,19 +4,54 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <style>
+        .box{
+            margin-left:450px ;
+            margin-top: 77px;
+        }
+        #updateform{
+            display: none;
+        }
+    </style>
 </head>
 <body>
-    <div>
+    <div class="box">
         <!--add list-->
-        <form id="createform">
+        <form id="createform" action="javascript:void(0)">
             <input type="text" id="create">
-            <input type="submit">
+            <input type="submit" onclick="addlist()">
         </form>
         <!--update-->
         <form id="updateform">
             <input type="text" id="update">
             <input type="submit">
         </form>
+        <table id="dispaly">
+
+        </table>
     </div>
+   <script>
+    let arr=["soap","pen","sugar"]
+       function addlist()
+       {
+        let ele=document.getElementById("update").value
+        arr.push(ele)
+        displaylist()
+       }
+       function displaylist()
+       {
+        let data=""
+        for(let i=0;i<arr.length;i++)
+       {
+        data+="<tr>"
+        data+="<td>"+arr[i]+"</td>"
+        data+="<td><button onclick='delete1()'>delete</button>"
+        data+="<td><button onclick='update()'>update</button>"
+        data+="</tr>"
+       }
+       document.getElementById("display").innerHTML=data
+       }
+       displaylist()
+   </script>
 </body>
 </html>
