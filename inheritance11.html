@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        class car
+        {
+            constructor()
+            {
+               this.name="toyota" 
+            }
+        }
+        class nano extends car{
+            constructor(price,color)
+            {
+              super()
+              this.price=price;
+              this.color=color;
+            }
+            info()
+            {
+                document.write(this.name+this.price+this.color)
+            }
+        }
+        let c=new nano(200000,"silver")
+        c.info()
+    </script>
+</body>
+</html>
